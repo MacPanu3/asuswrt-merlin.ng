@@ -4416,6 +4416,15 @@ TRACE_PT("writing Parental Control\n");
 		fprintf(fp_ipv6, "-A FORWARD -j OVPNSF\n");
 #endif
 
+#ifdef RTCONFIG_DNSFILTER
+	/* Block DoT before any per-interface accept (guest/VLAN/WGN) can bypass DNS Director. */
+	dnsfilter_dot_rules(fp);
+#ifdef RTCONFIG_IPV6
+	if (ipv6_enabled())
+		dnsfilter6_dot_rules(fp_ipv6);
+#endif
+#endif
+
 	/* Filter out invalid WAN->WAN connections */
 #ifdef RTCONFIG_PORT_BASED_VLAN
 	/* Write forward rule for vlan */
@@ -4999,14 +5008,6 @@ TRACE_PT("write wl filter\n");
 			free(nv);
 		}
 	}
-#endif
-
-#ifdef RTCONFIG_DNSFILTER
-	dnsfilter_dot_rules(fp);
-#ifdef RTCONFIG_IPV6
-	if (ipv6_enabled())
-		dnsfilter6_dot_rules(fp_ipv6);
-#endif
 #endif
 
 	// Allow LAN -> X after all (URL/Keyword/Network...) filter.
@@ -5981,6 +5982,15 @@ TRACE_PT("writing Parental Control\n");
 		fprintf(fp_ipv6, "-A FORWARD -j OVPNSF\n");
 #endif
 
+#ifdef RTCONFIG_DNSFILTER
+	/* Block DoT before any per-interface accept (guest/VLAN/WGN) can bypass DNS Director. */
+	dnsfilter_dot_rules(fp);
+#if defined(RTCONFIG_IPV6) && defined(HND_ROUTER)
+	if (ipv6_enabled())
+		dnsfilter6_dot_rules(fp_ipv6);
+#endif
+#endif
+
 	for(unit = WAN_UNIT_FIRST; unit < wan_max_unit; ++unit){
 		if(!is_wan_connect(unit))
 			continue;
@@ -6578,14 +6588,6 @@ TRACE_PT("write wl filter\n");
 	{
 		fprintf(fp, "-I FORWARD -j default_block\n");
 	}
-#endif
-
-#ifdef RTCONFIG_DNSFILTER
-	dnsfilter_dot_rules(fp);
-#if defined(RTCONFIG_IPV6) && defined(HND_ROUTER)
-	if (ipv6_enabled())
-		dnsfilter6_dot_rules(fp_ipv6);
-#endif
 #endif
 
 	// Allow LAN -> X after all (URL/Keyword/Network...) filter.
