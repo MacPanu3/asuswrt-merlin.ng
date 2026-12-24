@@ -165,10 +165,22 @@ static void ledbtn(int sig)
 	if (LED_status_changed)
 	{
 		TRACE_PT("button BTN_LED pressed\n");
-		if (LED_status)
+		if (LED_status) {
+			nvram_set_int("led_disable", 0);
 			nvram_set_int("AllLED", 1);
-		else
+		}
+		else {
+			nvram_set_int("led_disable", 1);
 			nvram_set_int("AllLED", 0);
+		}
+#ifdef RTCONFIG_SW_CTRL_ALLLED
+		if (LED_status) {
+			if (nvram_get_int("led_val") == 0)
+				nvram_set_int("led_val", 1);
+		}
+		else
+			nvram_set_int("led_val", 0);
+#endif
 		nvram_commit();
 
 		if (LED_status)
