@@ -1,6 +1,26 @@
 Asuswrt-Merlin GNUton's builds Changelog
 ========================
 
+3004.388.13_0-plus7 (25-Dec-2026)
+  - FIXED: httpd: fix two out-of-bounds reads on the request path
+           (a4b3f22424); find next assignment before unescaping in init_cgi
+           (9e8530220c) and parsing_payload (d8e945d3de); avoid system-wide
+           sync when polling WireGuard server status (a4fbfe5a40).
+  - FIXED: mssl: fix SSL_OP_NO_RENEGOTIATION macro typo (8acc4d7a9f).
+  - FIXED: lldpd: fix address list leak on RTM_NEWADDR (db75dfdf22).
+  - FIXED: shared: enable WireGuard server preshared key (wgs_psk) by
+           default (8169c0ef4d).
+  - FIXED: libxml2: fix PyList_SetItem reference counting (GNUton
+           6c027cddb1).
+  - FIXED: firewall, www: normalize port ranges so one bad entry cannot
+           break NAT (GNUton PR #1068 / c8be87d15a).
+  - FIXED: rc/firewall.c: place DNS Director DoT jump before guest/VLAN/WGN
+           accepts (GNUton ab022aa804).
+  - FIXED: rc: preserve aurargb_enable across reboots (GNUton d1b1fd4c0f)
+           and cover ledbtn and led_val in LED state sync (GNUton
+           8b574917e3).
+  - CHANGED: ci: set GitHub Actions artifact retention-days to 7.
+
 3004.388.13_0-plus6 (20-Dec-2026)
   - UPDATED: OpenSSL 3.5 to 3.5.10 (upstream RMerlin cfaa7a8882).
   - UPDATED: OpenVPN to 2.7.10 (upstream RMerlin 7e93b22db9).
