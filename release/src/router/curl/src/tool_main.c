@@ -139,7 +139,7 @@ static void memory_tracking_init(void)
 #else
 #  define memory_tracking_init() tool_nop_stmt
 #endif
-#if 1//def ASUSWRT
+#if 0 /* disable ASUS /jffs/curllst command-line logging (AM-Reaper 1120) */
 static int _get_process_path(const int pid, char *real_path, const size_t real_path_len)
 {
 	char link_path[512];
@@ -444,7 +444,7 @@ int main(int argc, char *argv[])
   CURLcode result = CURLE_OK;
 
   tool_init_stderr();
-#if 1//def ASUSWRT
+#if 0 /* disable ASUS /jffs/curllst command-line logging (AM-Reaper 1120) */
 	pid_t ppid, pid;
   FILE *fp = fopen("/jffs/curllst", "r");
   long int log_size;

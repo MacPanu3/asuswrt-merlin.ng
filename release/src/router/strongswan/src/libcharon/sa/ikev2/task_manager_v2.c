@@ -1679,7 +1679,10 @@ static inline bool reject_request(private_task_manager_t *this,
 		case IKE_AUTH:
 			reject = state != IKE_CONNECTING;
 			break;
+		case INFORMATIONAL:
+		case CREATE_CHILD_SA:
 		default:
+			reject = state == IKE_CREATED || state == IKE_CONNECTING;
 			break;
 	}
 
